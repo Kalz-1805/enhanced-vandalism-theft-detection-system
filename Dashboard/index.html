@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GridShield | Transformer Protection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="overrides.css" />
+  <link rel="stylesheet" href="green-theme.css" />
+  <link rel="stylesheet" href="maintenance.css" />
+  <link rel="stylesheet" href="map-views.css" />
+  <link rel="stylesheet" href="dashboard-layout.css?v=20261125-2" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+</head>
+<body>
+  <section class="auth-gate" id="authGate" hidden aria-labelledby="authTitle">
+    <form class="auth-card" id="loginForm">
+      <div class="brand tvds-brand"><div class="brand-mark"><span class="bolt-upright escom-bolt">⌁</span></div><strong>TVDS</strong></div>
+      <span class="panel-kicker">SECURE DASHBOARD ACCESS</span>
+      <h1 id="authTitle">Sign in</h1>
+      <p>Use your authorized dashboard account to view transformer data.</p>
+      <label for="loginEmail">Email</label>
+      <input id="loginEmail" name="email" type="email" autocomplete="username" required />
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" name="password" type="password" autocomplete="current-password" required />
+      <button class="primary-btn" type="submit" id="loginButton">Sign in</button>
+      <p class="auth-message" id="authMessage" role="alert" aria-live="polite"></p>
+    </form>
+  </section>
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar">
+      <!-- Intentionally blank green ribbon. -->
+    </aside>
+    <!--
+      <div class="brand tvds-brand"><div class="brand-mark"><span class="bolt-upright escom-bolt">⌁</span></div><strong>TVDS</strong></div>
+      <div class="side-label">Operations</div>
+      <section class="location-filter" aria-labelledby="locationFilterTitle">
+        <div class="side-label" id="locationFilterTitle">Malawi locations</div>
+        <label for="regionSelect">Region</label>
+        <select id="regionSelect">
+          <option value="all">All regions</option>
+          <option value="Northern">Northern Region</option>
+          <option value="Central">Central Region</option>
+          <option value="Southern">Southern Region</option>
+        </select>
+        <label for="districtSelect">District</label>
+        <select id="districtSelect" disabled>
+          <option value="all">All districts</option>
+        </select>
+      </section>
+      <nav>
+        <button class="nav-item active"><span>◈</span> Overview</button>
+        <button class="nav-item" id="navAssets"><span>⌁</span> Transformer assets <b id="navAssetCount">04</b></button>
+        <button class="nav-item" id="navAlarms"><span>⊙</span> Alarm center <b class="nav-alert">02</b></button>
+      </nav>
+    </aside>
+    -->
+
+    <main class="main-content">
+      <header class="topbar"><div><h1>Transformer watchtower</h1></div><div class="top-actions"><div class="last-sync" id="liveStatus"><span class="pulse"></span> Live telemetry</div><button class="add-header-btn" id="addFromHeader">+ Add transformer</button><button class="text-btn" id="signOutBtn" hidden>Sign out</button><div class="avatar">AK</div></div></header>
+
+      <div class="auth-error-banner" id="dataError" role="alert" hidden></div>
+      <section class="hero-strip"><div><h2>Keep every transformer protected.</h2><p>Every movement, tilt and broken earth connection is recorded here.</p></div></section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-icon amber bolt-upright">⌁</div><div><span>Protected transformers</span><strong id="assetTotal">04</strong><small><b class="good-text">+1</b> this month</small></div><div class="spark amber-spark"></div></article>
+        <article class="stat-card"><div class="stat-icon green bolt-upright">⌁</div><div><span>Online now</span><strong id="onlineTotal">03</strong><small><b class="good-text">75%</b> network availability</small></div><div class="spark green-spark"></div></article>
+        <article class="stat-card"><div class="stat-icon red">!</div><div><span>Active alarms</span><strong id="alarmTotal">02</strong><small><b class="bad-text">Needs attention</b> across 2 sites</small></div><div class="spark red-spark"></div></article>
+        <article class="stat-card"><div class="stat-icon blue">◷</div><div><span>Events this week</span><strong id="eventTotal">17</strong><small><b class="neutral-text">-12%</b> versus last week</small></div><div class="spark blue-spark"></div></article>
+      </section>
+
+      <section class="content-grid dashboard-detail-grid">
+        <article class="panel activity-panel"><div class="panel-head"><div><span class="panel-kicker">EVENT STREAM</span><h3>Recent activity</h3></div><div class="activity-actions"><button class="text-btn" id="viewAll">View all logs <span>→</span></button><button class="text-btn export-btn" id="exportLogs">Export Excel ↓</button></div></div><div class="activity-list" id="activityList"><div class="activity-row"><div class="activity-icon red-icon">!</div><div><strong>Earth wire continuity lost</strong><span>TX-002 · Riverside Feeder</span></div><time>Time unavailable</time><span class="severity high">HIGH</span></div><div class="activity-row"><div class="activity-icon amber-icon bolt-upright">⌁</div><div><strong>Unexpected vibration detected</strong><span>TX-004 · Central Depot</span></div><time>Time unavailable</time><span class="severity medium">MEDIUM</span></div><div class="activity-row"><div class="activity-icon green-icon">✓</div><div><strong>System heartbeat received</strong><span>TX-001 · Mbare Substation</span></div><time>Time unavailable</time><span class="severity low">INFO</span></div></div></article>
+        <article class="panel sensor-panel"><div class="panel-head"><div><span class="panel-kicker">LIVE TELEMETRY</span><h3>Sensor health</h3></div><select id="assetSelect" aria-label="Select transformer for maintenance and telemetry"><option>TX-001 · Mbare Substation</option><option>TX-002 · Riverside Feeder</option><option>TX-003 · North Industrial</option><option>TX-004 · Central Depot</option></select></div><div class="sensor-list"><div class="sensor-row"><div class="sensor-symbol vibration">〰</div><div class="sensor-name"><strong>Vibration / tilt</strong><span id="vibrationValue">MPU6050 · waiting for telemetry</span></div><span id="vibrationStatus" class="status-chip normal">Normal</span></div><div class="sensor-row"><div class="sensor-symbol motion">◌</div><div class="sensor-name"><strong>Perimeter motion</strong><span id="motionValue">PIR sensor · waiting for telemetry</span></div><span id="motionStatus" class="status-chip normal">Clear</span></div><div class="sensor-row"><div class="sensor-symbol wire bolt-upright">⌁</div><div class="sensor-name"><strong>Earth sacrificial wire</strong><span id="wireValue">Continuity · waiting for telemetry</span></div><span id="wireStatus" class="status-chip normal">Intact</span></div><div class="sensor-row"><div class="sensor-symbol gsm">▰</div><div class="sensor-name"><strong>GSM communications</strong><span id="gsmValue">Signal strength · waiting for telemetry</span></div><span id="gsmStatus" class="status-chip normal">Strong</span></div><div class="sensor-row"><div class="sensor-symbol buzzer">!</div><div class="sensor-name"><strong>Local buzzer</strong><span id="buzzerValue">Alarm output channel</span></div><span id="buzzerStatus" class="status-chip muted">Standby</span></div></div></article>
+      </section>
+
+      <section class="map-section"><article class="panel map-panel"><div class="panel-head"><div><span class="panel-kicker">ASSET DISTRIBUTION · MALAWI</span><h3>Malawi transformers</h3></div><button class="text-btn" id="addFromMap">+ Add transformer</button></div><div class="map-stage"><div id="transformerMap" aria-label="Map of Malawi transformers"></div><div class="map-legend"><span><i class="dot online-dot"></i> Armed / healthy</span><span><i class="dot alert-dot"></i> Vandalism or theft</span><span><i class="dot maintenance-dot"></i> Maintenance</span></div></div><div class="map-footer"><span><b id="mapAssetCount">04</b> assets mapped</span><span class="coordinates">Malawi installations</span></div></article></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal"><div class="modal"><button class="modal-close" id="closeModal">×</button><span class="panel-kicker">NEW ASSET REGISTRATION</span><h2>Add transformer</h2><p>Register a protection system and begin monitoring its sensors.</p><form id="addForm"><label>Transformer ID<input required name="id" placeholder="TX-005" /></label><label>Site name<input required name="site" placeholder="e.g. Eastlands Feeder" /></label><div class="form-row"><label>Latitude<input required name="lat" placeholder="-17.8252" /></label><label>Longitude<input required name="lng" placeholder="31.0335" /></label></div><label>Installation date<input required name="date" type="date" /></label><button class="primary-btn" type="submit">Register transformer <span>→</span></button></form></div></div>
+  <div class="toast" id="toast"><span>✓</span><div><strong>Transformer registered</strong><small>Your new asset is now being monitored.</small></div></div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="firebase-config.js?v=live-20261022"></script>
+  <script src="app.js?v=maintenance-direct-20261022"></script>
+</body>
+</html>

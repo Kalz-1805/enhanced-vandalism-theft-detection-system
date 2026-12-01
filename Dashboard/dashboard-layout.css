@@ -1,0 +1,45 @@
+/* Scoped dashboard refinements */
+.tvds-brand{gap:9px;margin-bottom:58px}.tvds-brand strong{font-size:16px;letter-spacing:.12em;color:#fff}.tvds-brand .brand-mark{background:transparent;width:31px;height:31px}.bolt-upright{transform:rotate(90deg)}.brand-mark .escom-bolt{display:block;font-size:27px;line-height:1;font-weight:700;background:linear-gradient(180deg,#005baa 0 48%,#ee851f 48% 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.topbar{align-items:center;min-height:35px}.topbar h1{margin:0}.top-actions{gap:14px}.hero-strip h2{margin-top:0}.dashboard-detail-grid .sensor-panel{order:1}.dashboard-detail-grid .activity-panel{order:2}.map-section{margin-top:17px}.map-section .map-stage{height:320px}.map-section .map-stage #transformerMap{min-height:320px}@media(max-width:650px){.tvds-brand{margin:0 auto 50px}.tvds-brand strong{display:none}.brand>div:last-child{font-size:inherit}.map-section .map-stage,.map-section .map-stage #transformerMap{height:230px;min-height:230px}}
+
+* [hidden]{display:none!important}
+.topbar-subtitle{margin:5px 0 0;color:#5b7b6b;font:10px 'DM Mono',monospace;letter-spacing:.01em}.nav-item{transition:background .18s,color .18s}.nav-item:focus-visible,.text-btn:focus-visible,.add-header-btn:focus-visible{outline:2px solid #ee851f;outline-offset:3px}.nav-item.active{font-weight:600}
+
+/* Presentation requirements for the deployed dashboard refresh. */
+body,
+button,
+input,
+select,
+textarea,
+* { font-family: 'Space Grotesk', sans-serif; }
+body { background: #f1f8f4; color: #000; }
+.sidebar { width: 64px; min-width: 64px; padding: 0; background: #1f7658; border: 0; }
+.main-content { width: calc(100% - 64px); }
+.hero-strip { min-height: 84px; padding: 0 24px; background: #2d8b69; border: 0; justify-content: center; color: #fff; font-size: 22px; font-weight: 700; text-transform: none; text-align: center; }
+.hero-strip::after { display: none; }
+.stat-card, .panel { background: #fff; border: 1px solid #d6e8dd; box-shadow: 0 2px 7px #153d5c0b; color: #000; }
+.stat-card span, .panel-kicker, .sensor-name span, .activity-row span, .activity-row time, .map-footer { color: #000; }
+.good-text, .status-chip.normal, .status-chip.muted, .severity.low { color: #168a5c; }
+.bad-text, .status-chip.alarm, .severity.high, .severity.medium { color: #d94747; }
+.neutral-text { color: #168a5c; }
+.status-chip, .severity { background: transparent !important; border: 0; padding: 0; border-radius: 0; font-family: 'Space Grotesk', sans-serif !important; font-size: 12px !important; }
+.sensor-panel select { background: transparent; border: 0; border-radius: 0; color: #000; font-size: 14px; }
+.sensor-list { padding-left: 0; padding-right: 0; }
+.sensor-row { padding-left: 22px; padding-right: 22px; }
+.activity-row { padding-left: 22px; padding-right: 22px; }
+.activity-row strong, .sensor-name strong, .activity-row span, .sensor-name span, .activity-row time { font-size: 13px; color: #000; }
+.activity-row time { white-space: nowrap; }
+.panel-head h3 { font-size: 20px; color: #000; }
+.panel-kicker { font-size: 12px; }
+.text-btn { color: #000; font-size: 14px; }
+.maintenance-list, .maintenance-banner { background: #fff; border-color: #d6e8dd; color: #000; }
+.maintenance-list-title, .maintenance-list-empty, .maintenance-item strong, .maintenance-item small,
+.maintenance-banner, .maintenance-banner strong, .maintenance-banner span { color: #000; font-size: 13px; }
+.maintenance-btn { background: #fff; color: #000; border-color: #d6e8dd; font-size: 13px; }
+.maintenance-btn.active { background: #fff; color: #000; border-color: #d6e8dd; }
+.modal { background: #fff; color: #000; }
+.modal h2, .modal p, .modal label { color: #000; }
+.modal-close { color: #000; font-size: 14px; }
+.toast { background: #fff; border-color: #d6e8dd; color: #000; }
+.toast strong, .toast small { color: #000; font-size: 13px; }
+.map-legend { font-family: 'Space Grotesk', sans-serif; font-size: 12px; }
+.map-footer { min-height: 0; padding: 0; }

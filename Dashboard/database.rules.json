@@ -1,0 +1,109 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "deviceOwners": {
+      ".read": "auth != null && auth.uid === 'DfgZ14bwCaWRe3KyGWHZ4SW1Vvy2'",
+      ".write": "auth != null && auth.uid === 'DfgZ14bwCaWRe3KyGWHZ4SW1Vvy2'"
+    },
+    "transformers": {
+      ".read": true,
+      "$transformerId": {
+        ".read": "auth != null && auth.uid === 'DfgZ14bwCaWRe3KyGWHZ4SW1Vvy2'",
+        ".write": "(auth != null && auth.uid === 'DfgZ14bwCaWRe3KyGWHZ4SW1Vvy2') || (!data.exists() && newData.exists() && $transformerId.matches(/^TX-[0-9]{3,}$/) && newData.hasChildren(['site', 'coordinates', 'installedOn', 'online']) && newData.child('online').val() === false)",
+        ".validate": "data.exists() || newData.hasChildren(['site', 'coordinates', 'installedOn', 'online'])",
+        "online": {
+          ".write": "root.child('transformers').child($transformerId).exists()",
+          ".validate": "newData.isBoolean()"
+        },
+        "lastSeen": {
+          ".write": "root.child('transformers').child($transformerId).exists()",
+          ".validate": "newData.isNumber()"
+        },
+        "sensors": {
+          ".write": "root.child('transformers').child($transformerId).exists()",
+          "pirMotion": {
+            ".validate": "newData.isBoolean()"
+          },
+          "earthWireIntact": {
+            ".validate": "newData.isBoolean()"
+          },
+          "buzzerActive": {
+            ".validate": "newData.isBoolean()"
+          },
+          "vibrationG": {
+            ".validate": "newData.isNumber()"
+          },
+          "tiltDegrees": {
+            ".validate": "newData.isNumber()"
+          },
+          "gsmSignalDbm": {
+            ".validate": "newData.isNumber()"
+          }
+        },
+        "coordinates": {
+          ".validate": "newData.hasChildren(['latitude', 'longitude']) && newData.child('latitude').val() >= -17.95 && newData.child('latitude').val() <= -9.3 && newData.child('longitude').val() >= 32.6 && newData.child('longitude').val() <= 35.95",
+          "latitude": {
+            ".validate": "newData.isNumber()"
+          },
+          "longitude": {
+            ".validate": "newData.isNumber()"
+          }
+        },
+        "site": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+        },
+        "installedOn": {
+          ".validate": "newData.isString()"
+        },
+        "region": {
+          ".validate": "newData.isString()"
+        },
+        "district": {
+          ".validate": "newData.isString()"
+        },
+        "maintenanceMode": {
+          ".write": "root.child('transformers').child($transformerId).exists()",
+          ".validate": "newData.isBoolean() || !newData.exists()"
+        }
+      }
+    },
+    "alarms": {
+      ".read": true,
+      "$alarmId": {
+        ".write": "!data.exists() && newData.exists() && root.child('transformers').child(newData.child('transformerId').val()).exists()",
+        ".validate": "newData.hasChildren(['transformerId', 'type', 'severity', 'createdAt'])",
+        "transformerId": {
+          ".validate": "newData.isString()"
+        },
+        "type": {
+          ".validate": "newData.isString()"
+        },
+        "severity": {
+          ".validate": "newData.isString()"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "active": {
+          ".validate": "newData.isBoolean()"
+        }
+      }
+    },
+    "commands": {
+      ".read": "auth != null && auth.uid === 'DfgZ14bwCaWRe3KyGWHZ4SW1Vvy2'",
+      ".write": "auth != null && auth.uid === 'DfgZ14bwCaWRe3KyGWHZ4SW1Vvy2'",
+      "$transformerId": {
+        ".read": "root.child('transformers').child($transformerId).exists()",
+        ".write": "root.child('transformers').child($transformerId).exists() && newData.hasChildren(['active', 'updatedAt'])",
+        ".validate": "newData.hasChildren(['active', 'updatedAt'])",
+        "active": {
+          ".validate": "newData.isBoolean()"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber()"
+        }
+      }
+    }
+  }
+}

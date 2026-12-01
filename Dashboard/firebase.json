@@ -1,0 +1,32 @@
+{
+  "database": {
+    "rules": "database.demo.rules.json"
+  },
+  "hosting": {
+    "public": ".",
+    "headers": [
+      {
+        "source": "**/*.js",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache, max-age=0" }]
+      },
+      {
+        "source": "index.html",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache, max-age=0" }]
+      }
+    ],
+    "ignore": [
+      "firebase.json",
+      "database.rules.json",
+      "database.demo.rules.json",
+      ".firebaserc",
+      "**/.*",
+      "**/node_modules/**",
+      "**/*.bat",
+      "**/*.ino",
+      "firmware/**",
+      "docs/**",
+      ".vscode/**"
+    ],
+    "cleanUrls": true
+  }
+}
